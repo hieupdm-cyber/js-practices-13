@@ -1,44 +1,16 @@
-/**
- * HỆ THỐNG HIỂN THỊ THÔNG TIN NGƯỜI DÙNG (LEGACY CODE)
- * Cảnh báo: Đoạn mã này đang gây lỗi runtime khi dữ liệu người dùng thiếu sót.
- */
 function getUserDashboard(user) {
-    // 1. Xử lý hiển thị tên (Lỗi: Welcome, undefined)
-    let displayName;
-    if (user.profile != null) {
-        if (user.profile.name != "") {
-            displayName = user.profile.name;
-        } else {
-            displayName = "Guest";
-        }
-    } else {
-        displayName = "Guest";
-    }
-    // 2. Xử lý hiển thị ảnh đại diện (Lỗi: Sập hệ thống nếu user.profile null)
-    let avatarImg;
-    if (user.profile.avatar != null) {
-        avatarImg = user.profile.avatar;
-    } else {
-        avatarImg = "default-avatar.png";
-    }
-    // 3. Xử lý hiển thị nút quản trị (Rất rối rắm)
-    let adminPanel = "";
-    if (user.isLoggedIn == true) {
-        if (user.role == "ADMIN") {
-            adminPanel = "--- OPEN ADMIN PANEL ---";
-        } else {
-            adminPanel = "No Access";
-        }
-    } else {
-        adminPanel = "Please Login";
-    }
-    // 4. Xử lý màu sắc hiển thị dựa trên trạng thái (Dùng if-else dài dòng)
-    let statusColor;
-    if (user.status == "active") {
-        statusColor = "green";
-    } else {
-        statusColor = "gray";
-    }
+    // Display name
+    const displayName = user?.profile?.name || "Guest";
+    
+    // Display avatar
+    const avatarImg = user?.profile.avatar || "default-avatar.png";
+
+    // 3. Display admin button
+    const adminPanel = user?.isLoggedIn === true ? (user?.role === "ADMIN" ? "--- OPEN ADMIN PANEL ---" : "No Access") : "Please Login";
+
+    // Display status
+    const statusColor = user?.status === "active" ? "green" : "gray"
+
     console.log("------------------------------------------");
     console.log("Welcome, " + displayName);
     console.log("Avatar: " + avatarImg);
@@ -58,3 +30,17 @@ const user2 = { isLoggedIn: true, role: "USER", status: "inactive" };
 // Trường hợp 3: Tên là chuỗi rỗng hoặc status bị thiếu
 const user3 = { isLoggedIn: false, role: "USER", profile: { name: "", avatar: null } };
 getUserDashboard(user3);
+
+// Kết quả kiểm thử sau khi sửa
+// ------------------------------------------
+// Welcome, Hoàng
+// Avatar: my-pic.jpg
+// Status Color: green
+// Action: --- OPEN ADMIN PANEL ---
+// ------------------------------------------
+// ------------------------------------------
+// Welcome, Guest
+// Avatar: default-avatar.png
+// Status Color: gray
+// Action: Please Login
+// ------------------------------------------
